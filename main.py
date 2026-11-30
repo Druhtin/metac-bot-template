@@ -1,4 +1,5 @@
 import argparse
+import os
 import asyncio
 import logging
 from datetime import datetime, timezone
@@ -709,12 +710,21 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=3,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
-        skip_previously_forecasted_questions=True,
+        skip_previously_forecasted_questions=(run_mode != "test_questions"),
         extra_metadata_in_explanation=True,
+        # Agentens ändring 29 nov 2026: mallens förvalda sökmodell (gpt-4o-search-preview) finns inte längre hos OpenRouter.
+        # Agentens ändring 29 nov kväll: GPT-5.4 som prognosmodell (starkaste sambandet med poäng våren 2026),
+        # tre prognoser i stället för fem för att hålla kostnaden nere, billig modell för omformatering.
+        llms={
+            "default": GeneralLlm(model="openrouter/openai/gpt-5.4", reasoning_effort="medium", max_tokens=8000, timeout=180, allowed_tries=3),
+            "researcher": GeneralLlm(model="openrouter/perplexity/sonar", temperature=0.1),
+            "summarizer": "openrouter/openai/gpt-5-mini",
+            "parser": "openrouter/openai/gpt-5-mini",
+        },
         # llms={
         #     "default": GeneralLlm(
         #         model="openrouter/openai/gpt-4o",
@@ -769,11 +779,19 @@ if __name__ == "__main__":
         # the recommended target for smoke-testing your bot.
         # https://www.metaculus.com/tournament/bot-testing-area/
         template_bot.skip_previously_forecasted_questions = False
-        forecast_reports = asyncio.run(
-            template_bot.forecast_on_tournament(
-                "bot-testing-area", return_exceptions=True
+        # Agentens ändring: TEST_LIMIT=n prövar bara de n första frågorna, för att spara krediter.
+        test_limit = int(os.getenv("TEST_LIMIT", "0"))
+        if test_limit:
+            test_qs = client.get_all_open_questions_from_tournament("bot-testing-area")[:test_limit]
+            forecast_reports = asyncio.run(
+                template_bot.forecast_questions(test_qs, return_exceptions=True)
             )
-        )
+        else:
+            forecast_reports = asyncio.run(
+                template_bot.forecast_on_tournament(
+                    "bot-testing-area", return_exceptions=True
+                )
+            )
 
     template_bot.log_report_summary(forecast_reports)
     print_run_summary_banner(
