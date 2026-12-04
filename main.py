@@ -170,10 +170,11 @@ class FallTemplateBot2026(ForecastBot):
                 # basfrekvenser och priser på prognosmarknader (näst största lyftet våren 2026
                 # enligt Metaculus analys). Faller den andra sökningen används bara den första.
                 context_prompt = self._get_context_prompt(question)
-                news, context, articles = await asyncio.gather(
+                news, context, articles, baseline = await asyncio.gather(
                     researcher.invoke(prompt),
                     (self.context_researcher or researcher).invoke(context_prompt),
                     self._asknews_latest(question),
+                    self._statistical_baseline(question),
                     return_exceptions=True,
                 )
                 if isinstance(news, BaseException):
@@ -189,6 +190,12 @@ class FallTemplateBot2026(ForecastBot):
                     logger.warning(f"Context search failed for {question.page_url}: {context}")
                 else:
                     research += f"\n\n## Base rates and market prices\n{context}"
+                # Agentens ändring 4 dec 2026: räknad fördelning för frågor som avgörs av en marknadsserie
+                # (se marknad.py). Läggs sist så att den står närmast prognosinstruktionen.
+                if isinstance(baseline, BaseException):
+                    logger.warning(f"Statistical baseline failed for {question.page_url}: {baseline}")
+                elif baseline:
+                    research += f"\n\n## Statistical baseline computed from price history\n{baseline}"
             elif (
                 researcher == "asknews/news-summaries"
                 or researcher == "asknews/deep-research/low-depth"
@@ -214,6 +221,15 @@ class FallTemplateBot2026(ForecastBot):
                 research = await self.get_llm("researcher", "llm").invoke(prompt)
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
+
+    baseline_llm = None
+
+    async def _statistical_baseline(self, question: MetaculusQuestion) -> str | None:
+        if self.baseline_llm is None or not isinstance(question, (BinaryQuestion, NumericQuestion)):
+            return None
+        import marknad
+
+        return await asyncio.wait_for(marknad.statistical_baseline(question, self.baseline_llm), timeout=90)
 
     _asknews_last_call = 0.0  # run_research körs en fråga i taget (_concurrency_limiter), så inget eget lås behövs
 
@@ -872,6 +888,8 @@ if __name__ == "__main__":
 
     template_bot.forecaster_panel = build_panel()
     template_bot.context_researcher = build_context_researcher()
+    # Agentens ändring 4 dec 2026: billig modell som bara pekar ut vilken marknadsserie en fråga gäller.
+    template_bot.baseline_llm = GeneralLlm(model="openrouter/openai/gpt-5.4-mini", temperature=0, max_tokens=800, timeout=60, allowed_tries=2)
 
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
