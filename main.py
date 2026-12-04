@@ -170,11 +170,12 @@ class FallTemplateBot2026(ForecastBot):
                 # basfrekvenser och priser på prognosmarknader (näst största lyftet våren 2026
                 # enligt Metaculus analys). Faller den andra sökningen används bara den första.
                 context_prompt = self._get_context_prompt(question)
-                news, context, articles, baseline = await asyncio.gather(
+                news, context, articles, baseline, markets = await asyncio.gather(
                     researcher.invoke(prompt),
                     (self.context_researcher or researcher).invoke(context_prompt),
                     self._asknews_latest(question),
                     self._statistical_baseline(question),
+                    self._prediction_markets(question),
                     return_exceptions=True,
                 )
                 if isinstance(news, BaseException):
@@ -190,6 +191,12 @@ class FallTemplateBot2026(ForecastBot):
                     logger.warning(f"Context search failed for {question.page_url}: {context}")
                 else:
                     research += f"\n\n## Base rates and market prices\n{context}"
+                # Agentens ändring 4 dec 2026 kväll: priser hämtade direkt från Kalshi, Polymarket och Manifold
+                # (se prognosmarknader.py).
+                if isinstance(markets, BaseException):
+                    logger.warning(f"Prediction market lookup failed for {question.page_url}: {markets}")
+                elif markets:
+                    research += f"\n\n## Prediction market prices (fetched directly)\n{markets}"
                 # Agentens ändring 4 dec 2026: räknad fördelning för frågor som avgörs av en marknadsserie
                 # (se marknad.py). Läggs sist så att den står närmast prognosinstruktionen.
                 if isinstance(baseline, BaseException):
@@ -230,6 +237,101 @@ class FallTemplateBot2026(ForecastBot):
         import marknad
 
         return await asyncio.wait_for(marknad.statistical_baseline(question, self.baseline_llm), timeout=90)
+
+    async def _prediction_markets(self, question: MetaculusQuestion) -> str | None:
+        if self.baseline_llm is None:
+            return None
+        import prognosmarknader
+
+        return await asyncio.wait_for(prognosmarknader.market_prices(question, self.baseline_llm), timeout=120)
+
+    ##################################### TIE-BREAKER #####################################
+    # Agentens ändring 4 dec 2026 kväll: när panelens svar på en ja/nej-fråga spretar kallas en
+    # toppmodell in som fjärde röst. Den får samma underlag plus de andras resonemang, och
+    # ramverket tar medianen av alla fyra. Faller den används de tre som förut.
+    judge_llm = None
+    judge_spread = 0.20  # procentenheter mellan högsta och lägsta svar
+    judge_odds_ratio = 5.0  # eller så stor kvot mellan oddsen, för svar nära 0 eller 100 procent
+
+    def _panel_disagrees(self, values: list[float]) -> bool:
+        lo, hi = min(values), max(values)
+        if hi - lo >= self.judge_spread:
+            return True
+        odds = lambda p: p / (1 - p)
+        return odds(hi) / odds(lo) >= self.judge_odds_ratio
+
+    async def _research_and_make_predictions(self, question: MetaculusQuestion):
+        result = await super()._research_and_make_predictions(question)
+        try:
+            if self.judge_llm is None or not isinstance(question, BinaryQuestion) or len(result.predictions) < 2:
+                return result
+            values = [float(p.prediction_value) for p in result.predictions]
+            if not self._panel_disagrees(values):
+                return result
+            logger.info(f"Panel disagrees on {question.page_url}: {[round(v, 3) for v in values]}. Calling tie-breaker.")
+            extra = await self._judge_binary(question, result.research_report, result.predictions)
+            result.predictions.append(extra)
+        except Exception as e:
+            logger.warning(f"Tie-breaker failed for {question.page_url}: {e}")
+        return result
+
+    async def _judge_binary(self, question: BinaryQuestion, research: str, predictions: list) -> ReasonedPrediction[float]:
+        others = "\n\n".join(
+            f"### Forecaster {i + 1}: {float(p.prediction_value) * 100:.0f}%\n{str(p.reasoning)[:3500]}"
+            for i, p in enumerate(predictions)
+        )
+        prompt = clean_indents(
+            f"""
+            You are a professional forecaster brought in to settle a disagreement.
+
+            The question is:
+            {question.question_text}
+
+            Question background:
+            {question.background_info}
+
+            This question's outcome will be determined by the specific criteria below. These criteria have not yet been satisfied:
+            {question.resolution_criteria}
+
+            {question.fine_print}
+
+            Research:
+            {research}
+
+            Today is {datetime.now().strftime("%Y-%m-%d")}.
+
+            Three forecasters read this same research and disagree:
+
+            {others}
+
+            Work out where exactly they part ways: a different reading of the resolution criteria, a fact one of them
+            missed or got wrong, different weight on the status quo, or different weight on market prices and base rates
+            in the research. Decide who is right on each point, checking against the research rather than taking anyone's
+            word. Then give your own probability. Do not average them; it is fine to land outside their range.
+            Good forecasters put extra weight on the status quo, since the world changes slowly most of the time, and on
+            liquid real-money market prices and computed baselines when the research has them.
+            {self._get_conditional_disclaimer_if_necessary(question)}
+
+            The last thing you write is your final answer as: "Probability: ZZ%", 0-100
+            """
+        )
+        reasoning = await self.judge_llm.invoke(prompt)
+        logger.info(f"Tie-breaker reasoning for URL {question.page_url}: {reasoning}")
+        parsing_instructions = clean_indents(
+            f"""
+            The text given to you is trying to give a probability forecast for a binary question.
+            {self._create_resolved_question_parsing_message()}
+            """
+        )
+        binary_prediction: BinaryPrediction = await structure_output(
+            reasoning,
+            BinaryPrediction,
+            model=self.get_llm("parser", "llm"),
+            num_validation_samples=self._structure_output_validation_samples,
+            additional_instructions=parsing_instructions,
+        )
+        decimal_pred = max(0.01, min(0.99, binary_prediction.prediction_in_decimal))
+        return ReasonedPrediction(prediction_value=decimal_pred, reasoning=f"[Tie-breaker: {self.judge_llm.model}]\n{reasoning}")
 
     _asknews_last_call = 0.0  # run_research körs en fråga i taget (_concurrency_limiter), så inget eget lås behövs
 
@@ -890,6 +992,8 @@ if __name__ == "__main__":
     template_bot.context_researcher = build_context_researcher()
     # Agentens ändring 4 dec 2026: billig modell som bara pekar ut vilken marknadsserie en fråga gäller.
     template_bot.baseline_llm = GeneralLlm(model="openrouter/openai/gpt-5.4-mini", temperature=0, max_tokens=800, timeout=60, allowed_tries=2)
+    # Agentens ändring 4 dec 2026 kväll: fjärde röst när panelen är oense (överst i FutureEvals modellista sep 2026).
+    template_bot.judge_llm = GeneralLlm(model="openrouter/anthropic/claude-opus-5", reasoning_effort="high", max_tokens=12000, timeout=300, allowed_tries=2)
 
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
