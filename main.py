@@ -170,14 +170,21 @@ class FallTemplateBot2026(ForecastBot):
                 # basfrekvenser och priser på prognosmarknader (näst största lyftet våren 2026
                 # enligt Metaculus analys). Faller den andra sökningen används bara den första.
                 context_prompt = self._get_context_prompt(question)
-                news, context = await asyncio.gather(
+                news, context, articles = await asyncio.gather(
                     researcher.invoke(prompt),
                     (self.context_researcher or researcher).invoke(context_prompt),
+                    self._asknews_latest(question),
                     return_exceptions=True,
                 )
                 if isinstance(news, BaseException):
                     raise news
                 research = f"## Latest news\n{news}"
+                # Agentens ändring 4 dec 2026: AskNews som tredje källa (artiklar från de senaste 48 timmarna).
+                # Faller den, eller saknas nyckeln, används de två andra sökningarna som förut.
+                if isinstance(articles, BaseException):
+                    logger.warning(f"AskNews search failed for {question.page_url}: {articles}")
+                elif articles:
+                    research += f"\n\n## News articles from the last 48 hours (AskNews)\n{articles}"
                 if isinstance(context, BaseException):
                     logger.warning(f"Context search failed for {question.page_url}: {context}")
                 else:
@@ -207,6 +214,45 @@ class FallTemplateBot2026(ForecastBot):
                 research = await self.get_llm("researcher", "llm").invoke(prompt)
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
+
+    _asknews_last_call = 0.0  # run_research körs en fråga i taget (_concurrency_limiter), så inget eget lås behövs
+
+    async def _asknews_latest(self, question: MetaculusQuestion) -> str | None:
+        # Ett anrop per fråga ("latest news" kostar 1 av gratiskontots 1 000 anrop i månaden;
+        # arkivsökningen kostar 5 och används därför inte). Högst ett anrop var tionde sekund.
+        if not (os.getenv("ASKNEWS_API_KEY") or (os.getenv("ASKNEWS_CLIENT_ID") and os.getenv("ASKNEWS_SECRET"))):
+            return None
+        import time
+        from asknews_sdk import AsyncAskNewsSDK
+
+        searcher = AskNewsSearcher()
+        wait = 10.5 - (time.monotonic() - FallTemplateBot2026._asknews_last_call)
+        if wait > 0:
+            await asyncio.sleep(wait)
+        try:
+            async with AsyncAskNewsSDK(
+                client_id=searcher.client_id,
+                client_secret=searcher.client_secret,
+                api_key=searcher.api_key,
+                scopes=set(["news"]),
+            ) as ask:
+                response = await ask.news.search_news(
+                    query=question.question_text,
+                    n_articles=10,
+                    return_type="both",
+                    strategy="latest news",
+                )
+        finally:
+            FallTemplateBot2026._asknews_last_call = time.monotonic()
+        found = response.as_dicts
+        if not found:
+            return "No articles from the last 48 hours were found."
+        lines = []
+        for a in sorted(found, key=lambda x: x.pub_date, reverse=True):
+            lines.append(
+                f"**{a.eng_title}**\n{a.summary}\nPublish date: {a.pub_date.strftime('%B %d, %Y %I:%M %p')}\nSource: [{a.source_id}]({a.article_url})"
+            )
+        return "\n\n".join(lines)[:14000]
 
     @staticmethod
     def _get_context_prompt(question: MetaculusQuestion) -> str:
