@@ -137,7 +137,22 @@ class FallTemplateBot2026(ForecastBot):
             prompt = self._get_research_prompt(question, researcher)
 
             if isinstance(researcher, GeneralLlm):
-                research = await researcher.invoke(prompt)
+                # Agentens ändring 30 nov 2026: två sökningar i stället för en. Den andra hämtar
+                # basfrekvenser och priser på prognosmarknader (näst största lyftet våren 2026
+                # enligt Metaculus analys). Faller den andra sökningen används bara den första.
+                context_prompt = self._get_context_prompt(question)
+                news, context = await asyncio.gather(
+                    researcher.invoke(prompt),
+                    researcher.invoke(context_prompt),
+                    return_exceptions=True,
+                )
+                if isinstance(news, BaseException):
+                    raise news
+                research = f"## Latest news\n{news}"
+                if isinstance(context, BaseException):
+                    logger.warning(f"Context search failed for {question.page_url}: {context}")
+                else:
+                    research += f"\n\n## Base rates and market prices\n{context}"
             elif (
                 researcher == "asknews/news-summaries"
                 or researcher == "asknews/deep-research/low-depth"
@@ -163,6 +178,31 @@ class FallTemplateBot2026(ForecastBot):
                 research = await self.get_llm("researcher", "llm").invoke(prompt)
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
+
+    @staticmethod
+    def _get_context_prompt(question: MetaculusQuestion) -> str:
+        return clean_indents(
+            f"""
+            You are an assistant to a superforecaster. Today is {datetime.now(timezone.utc).strftime("%Y-%m-%d")}.
+            For the question below, find two things and report them with sources and dates. Do not produce a forecast yourself.
+
+            1. Base rates: how often have comparable events happened in the past, or what values has this quantity
+               taken historically over a comparable time span? Give concrete numbers (for example "in 7 of the last 20 years"
+               or the recent range, trend and volatility of the quantity).
+            2. Market and expert expectations: current prices or probabilities for this or closely related questions on
+               prediction markets (Polymarket, Kalshi, Manifold, Metaculus), betting odds, futures or options prices,
+               analyst consensus or official projections. Quote the number, the source and the date.
+               If you find none, say so plainly instead of guessing.
+
+            Question:
+            {question.question_text}
+
+            Resolution criteria:
+            {question.resolution_criteria}
+
+            {question.fine_print}
+            """
+        )
 
     @staticmethod
     def _get_research_prompt(
