@@ -127,6 +127,35 @@ class FallTemplateBot2026(ForecastBot):
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
     _structure_output_validation_samples = 2
 
+    ##################################### FORECASTER PANEL #####################################
+    # Agentens ändring 4 dec 2026: prognoserna för en fråga görs av olika modeller i tur och ordning
+    # (panelen sätts där boten skapas längst ned), och ramverket tar medianen. Faller en panelmodell
+    # används "default" i stället, så en trasig modell kostar aldrig en prognos.
+    forecaster_panel: list = []
+    context_researcher = None
+
+    def _pick_forecaster(self, question: MetaculusQuestion) -> GeneralLlm:
+        default = self.get_llm("default", "llm")
+        if not self.forecaster_panel:
+            return default
+        counts = self.__dict__.setdefault("_panel_counts", {})
+        key = question.page_url
+        n = counts.get(key, 0)
+        counts[key] = n + 1
+        return self.forecaster_panel[n % len(self.forecaster_panel)]
+
+    async def _invoke_forecaster(self, question: MetaculusQuestion, prompt: str) -> str:
+        llm = self._pick_forecaster(question)
+        default = self.get_llm("default", "llm")
+        logger.info(f"Forecaster for URL {question.page_url}: {llm.model}")
+        try:
+            return await llm.invoke(prompt)
+        except Exception as e:
+            if llm is default:
+                raise
+            logger.warning(f"Forecaster {llm.model} failed for {question.page_url}: {e}. Using default model.")
+            return await default.invoke(prompt)
+
     ##################################### RESEARCH #####################################
 
     async def run_research(self, question: MetaculusQuestion) -> str:
@@ -143,7 +172,7 @@ class FallTemplateBot2026(ForecastBot):
                 context_prompt = self._get_context_prompt(question)
                 news, context = await asyncio.gather(
                     researcher.invoke(prompt),
-                    researcher.invoke(context_prompt),
+                    (self.context_researcher or researcher).invoke(context_prompt),
                     return_exceptions=True,
                 )
                 if isinstance(news, BaseException):
@@ -276,7 +305,7 @@ class FallTemplateBot2026(ForecastBot):
         question: BinaryQuestion,
         prompt: str,
     ) -> ReasonedPrediction[float]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._invoke_forecaster(question, prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         parsing_instructions = clean_indents(
             f"""
@@ -358,7 +387,7 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._invoke_forecaster(question, prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         predicted_option_list: PredictedOptionList = await structure_output(
             text_to_structure=reasoning,
@@ -441,7 +470,7 @@ class FallTemplateBot2026(ForecastBot):
         question: NumericQuestion,
         prompt: str,
     ) -> ReasonedPrediction[NumericDistribution]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._invoke_forecaster(question, prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         parsing_instructions = clean_indents(
             f"""
@@ -537,7 +566,7 @@ class FallTemplateBot2026(ForecastBot):
         question: DateQuestion,
         prompt: str,
     ) -> ReasonedPrediction[NumericDistribution]:
-        reasoning = await self.get_llm("default", "llm").invoke(prompt)
+        reasoning = await self._invoke_forecaster(question, prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         parsing_instructions = clean_indents(
             f"""
@@ -724,6 +753,23 @@ class FallTemplateBot2026(ForecastBot):
         )
 
 
+def build_panel() -> list:
+    # Agentens ändring 4 dec 2026: tre olika modellfamiljer i stället för tre körningar av samma modell.
+    # Valda efter FutureEvals modellista (sep 2026) och pris: Gemini 3.6 Flash och Claude Sonnet 5 ligger
+    # över GPT-5.4 där och kostar mindre per prognos. GPT-5.4 är kvar som tredje röst och som reserv.
+    return [
+        GeneralLlm(model="openrouter/google/gemini-3.6-flash", reasoning_effort="medium", max_tokens=8000, timeout=180, allowed_tries=2),
+        GeneralLlm(model="openrouter/anthropic/claude-sonnet-5", reasoning_effort="medium", max_tokens=8000, timeout=180, allowed_tries=2),
+        GeneralLlm(model="openrouter/openai/gpt-5.4", reasoning_effort="medium", max_tokens=8000, timeout=180, allowed_tries=3),
+    ]
+
+
+def build_context_researcher() -> GeneralLlm:
+    # Agentens ändring 4 dec 2026: den andra sökningen (basfrekvenser och marknadspriser) går via OpenAI:s
+    # egen webbsökning i stället för Perplexity, så att underlaget kommer från två olika sökkällor.
+    return GeneralLlm(model="openrouter/openai/gpt-5.4-mini:online", max_tokens=4000, timeout=120, allowed_tries=2)
+
+
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
@@ -777,6 +823,9 @@ if __name__ == "__main__":
         #     "parser": "openai/gpt-4o-mini",
         # },
     )
+
+    template_bot.forecaster_panel = build_panel()
+    template_bot.context_researcher = build_context_researcher()
 
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
