@@ -12,7 +12,8 @@ concurrency:
 # Daily job to run the simple forecast bot
 jobs:
   forecast_job:
-    runs-on: ubuntu-latest # determines the machine that will run the job - keep as is
+    runs-on: ubuntu-latest
+    timeout-minutes: 45 # a hung run would otherwise hold the queue for six hours # determines the machine that will run the job - keep as is
     steps: # sets up the steps that will be run in order
       # setup repository with all necessary dependencies - keep as is
       - name: Check out repository
