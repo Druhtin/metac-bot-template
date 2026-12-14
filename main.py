@@ -171,16 +171,22 @@ class FallTemplateBot2026(ForecastBot):
                 # enligt Metaculus analys). Faller den andra sökningen används bara den första.
                 context_prompt = self._get_context_prompt(question)
                 news, context, articles, baseline, markets = await asyncio.gather(
-                    researcher.invoke(prompt),
-                    (self.context_researcher or researcher).invoke(context_prompt),
+                    self._first_that_answers(self.news_chain or [researcher], prompt, "News", question),
+                    self._first_that_answers(self.context_chain or [self.context_researcher or researcher], context_prompt, "Context", question),
                     self._asknews_latest(question),
                     self._statistical_baseline(question),
                     self._prediction_markets(question),
                     return_exceptions=True,
                 )
+                # Agentens ändring 14 dec 2026 (Pontus: "fixa så att det inte misslyckas igen"): faller
+                # huvudsökningen kastas inte frågan längre. Prognosen görs på de källor som svarade.
                 if isinstance(news, BaseException):
-                    raise news
-                research = f"## Latest news\n{news}"
+                    logger.warning(f"Main news search failed for {question.page_url}: {news}")
+                    research = "## Latest news\n(The main news search failed this time. Use the other sources below and your own knowledge.)"
+                else:
+                    research = f"## Latest news\n{news}"
+                if all(isinstance(x, BaseException) or not x for x in (news, context, articles)):
+                    logger.warning(f"All search sources failed for {question.page_url}; forecasting on question text, markets and baseline only.")
                 # Agentens ändring 4 dec 2026: AskNews som tredje källa (artiklar från de senaste 48 timmarna).
                 # Faller den, eller saknas nyckeln, används de två andra sökningarna som förut.
                 if isinstance(articles, BaseException):
@@ -228,6 +234,40 @@ class FallTemplateBot2026(ForecastBot):
                 research = await self.get_llm("researcher", "llm").invoke(prompt)
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
+
+    ##################################### SEARCH CHAINS #####################################
+    # Agentens ändring 14 dec 2026 kväll: varje sökning har en kedja av sökmodeller hos olika leverantörer.
+    # Svarar inte den första (fel, tidsgräns eller tomt svar) prövas nästa. Bakgrund: 14 dec nekade
+    # OpenRouter alla Perplexity-modeller i tio timmar och boten stod still.
+    news_chain: list = []
+    context_chain: list = []
+    parser_fallbacks: list = []
+
+    async def _first_that_answers(self, chain: list, prompt: str, label: str, question: MetaculusQuestion) -> str:
+        last_error: Exception | None = None
+        for i, llm in enumerate(chain):
+            try:
+                text = await llm.invoke(prompt)
+                if text and len(text.strip()) >= 80:
+                    if i:
+                        logger.warning(f"{label} search for {question.page_url} answered by fallback {llm.model}")
+                    return text
+                last_error = ValueError(f"{llm.model} gave an empty answer")
+            except Exception as e:
+                last_error = e
+            logger.warning(f"{label} search via {llm.model} failed for {question.page_url}: {str(last_error)[:200]}")
+        raise last_error or ValueError("no search model configured")
+
+    async def _structure(self, text: str, output_type, **kwargs):
+        # Omformateringen av modellernas svar hade bara en modell bakom sig. Nu prövas reserver i tur och ordning.
+        last_error: Exception | None = None
+        for model in [self.get_llm("parser", "llm"), *self.parser_fallbacks]:
+            try:
+                return await structure_output(text, output_type, model=model, **kwargs)
+            except Exception as e:
+                last_error = e
+                logger.warning(f"Parser {getattr(model, 'model', model)} failed: {str(e)[:200]}")
+        raise last_error
 
     baseline_llm = None
 
@@ -323,10 +363,9 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        binary_prediction: BinaryPrediction = await structure_output(
+        binary_prediction: BinaryPrediction = await self._structure(
             reasoning,
             BinaryPrediction,
-            model=self.get_llm("parser", "llm"),
             num_validation_samples=self._structure_output_validation_samples,
             additional_instructions=parsing_instructions,
         )
@@ -477,10 +516,9 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        binary_prediction: BinaryPrediction = await structure_output(
+        binary_prediction: BinaryPrediction = await self._structure(
             reasoning,
             BinaryPrediction,
-            model=self.get_llm("parser", "llm"),
             num_validation_samples=self._structure_output_validation_samples,
             additional_instructions=parsing_instructions,
         )
@@ -553,10 +591,9 @@ class FallTemplateBot2026(ForecastBot):
         )
         reasoning = await self._invoke_forecaster(question, prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
-        predicted_option_list: PredictedOptionList = await structure_output(
+        predicted_option_list: PredictedOptionList = await self._structure(
             text_to_structure=reasoning,
             output_type=PredictedOptionList,
-            model=self.get_llm("parser", "llm"),
             num_validation_samples=self._structure_output_validation_samples,
             additional_instructions=parsing_instructions,
         )
@@ -651,10 +688,9 @@ class FallTemplateBot2026(ForecastBot):
             - Turn any values that are in scientific notation into regular numbers.
             """
         )
-        percentile_list: list[Percentile] = await structure_output(
+        percentile_list: list[Percentile] = await self._structure(
             reasoning,
             list[Percentile],
-            model=self.get_llm("parser", "llm"),
             additional_instructions=parsing_instructions,
             num_validation_samples=self._structure_output_validation_samples,
         )
@@ -743,10 +779,9 @@ class FallTemplateBot2026(ForecastBot):
             - If percentiles are not explicitly given (e.g. only a single value is given) please don't return a parsed output, but rather indicate that the answer is not explicitly given in the text.
             """
         )
-        date_percentile_list: list[DatePercentile] = await structure_output(
+        date_percentile_list: list[DatePercentile] = await self._structure(
             reasoning,
             list[DatePercentile],
-            model=self.get_llm("parser", "llm"),
             additional_instructions=parsing_instructions,
             num_validation_samples=self._structure_output_validation_samples,
         )
@@ -990,6 +1025,22 @@ if __name__ == "__main__":
 
     template_bot.forecaster_panel = build_panel()
     template_bot.context_researcher = build_context_researcher()
+    # Agentens ändring 14 dec 2026 kväll: sökkedjor och parserreserver (se SEARCH CHAINS ovan).
+    _search = lambda model, **kw: GeneralLlm(model=model, max_tokens=4000, timeout=120, allowed_tries=1, **kw)
+    template_bot.news_chain = [
+        _search("openrouter/google/gemini-3.6-flash:online"),
+        _search("openrouter/openai/gpt-5.4-mini:online"),
+        _search("openrouter/perplexity/sonar", temperature=0.1),
+    ]
+    template_bot.context_chain = [
+        _search("openrouter/openai/gpt-5.4-mini:online"),
+        _search("openrouter/google/gemini-3.6-flash:online"),
+        _search("openrouter/perplexity/sonar", temperature=0.1),
+    ]
+    template_bot.parser_fallbacks = [
+        GeneralLlm(model="openrouter/google/gemini-3.6-flash", max_tokens=4000, timeout=90, allowed_tries=1),
+        GeneralLlm(model="openrouter/anthropic/claude-haiku-5.5", max_tokens=4000, timeout=90, allowed_tries=1),
+    ]
     # Agentens ändring 4 dec 2026: billig modell som bara pekar ut vilken marknadsserie en fråga gäller.
     template_bot.baseline_llm = GeneralLlm(model="openrouter/openai/gpt-5.4-mini", temperature=0, max_tokens=800, timeout=60, allowed_tries=2)
     # Agentens ändring 4 dec 2026 kväll: fjärde röst när panelen är oense (överst i FutureEvals modellista sep 2026).
@@ -1009,16 +1060,19 @@ if __name__ == "__main__":
     # summary printers below.
     client = MetaculusClient()
     if run_mode == "tournament":
-        seasonal_tournament_reports = asyncio.run(
-            template_bot.forecast_on_tournament(
-                client.CURRENT_AI_COMPETITION_ID, return_exceptions=True
-            )
-        )
-        minibench_reports = asyncio.run(
-            template_bot.forecast_on_tournament(
-                client.CURRENT_MINIBENCH_ID, return_exceptions=True
-            )
-        )
+        # Agentens ändring 14 dec 2026 kväll: turneringarna körs var för sig, så att ett fel i den ena
+        # (till exempel en säsong som har stängt) inte hindrar den andra. Säsongens id kan sättas med
+        # miljövariabeln AIB_TOURNAMENT_ID utan att paketet forecasting-tools behöver uppdateras.
+        def _run_tournament(tournament_id, name):
+            try:
+                return asyncio.run(template_bot.forecast_on_tournament(tournament_id, return_exceptions=True))
+            except Exception as e:
+                logger.error(f"Tournament {name} ({tournament_id}) could not be run: {type(e).__name__}: {str(e)[:300]}")
+                return []
+
+        seasonal_id = os.getenv("AIB_TOURNAMENT_ID") or client.CURRENT_AI_COMPETITION_ID
+        seasonal_tournament_reports = _run_tournament(seasonal_id, "seasonal")
+        minibench_reports = _run_tournament(os.getenv("MINIBENCH_TOURNAMENT_ID") or client.CURRENT_MINIBENCH_ID, "minibench")
         forecast_reports = seasonal_tournament_reports + minibench_reports
     elif run_mode == "metaculus_cup":
         # The Metaculus Cup may be uninitialized near the start of a season
