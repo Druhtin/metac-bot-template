@@ -1073,7 +1073,18 @@ if __name__ == "__main__":
         seasonal_id = os.getenv("AIB_TOURNAMENT_ID") or client.CURRENT_AI_COMPETITION_ID
         seasonal_tournament_reports = _run_tournament(seasonal_id, "seasonal")
         minibench_reports = _run_tournament(os.getenv("MINIBENCH_TOURNAMENT_ID") or client.CURRENT_MINIBENCH_ID, "minibench")
-        forecast_reports = seasonal_tournament_reports + minibench_reports
+        # Nästa säsong: boten prövar också det id som vårturneringen väntas få, så att säsongsbytet inte
+        # kräver någon åtgärd. Finns turneringen inte än hoppas den över tyst. Annat id sätts med
+        # AIB_EXTRA_TOURNAMENTS (kommaseparerat; tom sträng stänger av).
+        extra_reports = []
+        for slug in [x.strip() for x in os.getenv("AIB_EXTRA_TOURNAMENTS", "spring-futureeval-2027").split(",") if x.strip()]:
+            if str(slug) == str(seasonal_id):
+                continue
+            try:
+                extra_reports += asyncio.run(template_bot.forecast_on_tournament(slug, return_exceptions=True))
+            except Exception as e:
+                logger.info(f"Extra tournament {slug} is not available: {type(e).__name__}")
+        forecast_reports = seasonal_tournament_reports + minibench_reports + extra_reports
     elif run_mode == "metaculus_cup":
         # The Metaculus Cup may be uninitialized near the start of a season
         # (Jan/May/Sep). MetaculusClient.ACX_2025_TOURNAMENT = 32564 and
