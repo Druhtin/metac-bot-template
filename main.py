@@ -592,8 +592,8 @@ class FallTemplateBot2026(ForecastBot):
         reasoning = await self._invoke_forecaster(question, prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
         predicted_option_list: PredictedOptionList = await self._structure(
-            text_to_structure=reasoning,
-            output_type=PredictedOptionList,
+            reasoning,
+            PredictedOptionList,
             num_validation_samples=self._structure_output_validation_samples,
             additional_instructions=parsing_instructions,
         )
