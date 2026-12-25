@@ -1,0 +1,48 @@
+name: Agent forecast post
+
+# Posts the forecasts the agent forecaster commits to claude/prognoser/. Each added or changed file is
+# posted once, with its rationale comment. No paid model calls.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "claude/prognoser/*.json"
+
+concurrency:
+  group: agent-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.13.1"
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Post changed forecasts
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then BEFORE="$AFTER~1"; fi
+          fail=0
+          while IFS= read -r f; do
+            case "$f" in claude/prognoser/*.json) ;; *) continue ;; esac
+            echo "== $f"
+            uv run python claude/posta.py "$f" || fail=1
+            sleep 3
+          done < <(git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- claude/prognoser)
+          exit $fail
