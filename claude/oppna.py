@@ -1,10 +1,10 @@
 """Listar öppna frågor som Claude-prognosmakaren inte har besvarat än. Skriver JSON till stdout.
 Kör: uv run --locked --python 3.12 python claude/oppna.py [--alla]   (--alla tar med redan besvarade)"""
 import sys, json, time, datetime
-from gemensamt import load_done, tournaments
+from gemensamt import load_done, done_posts, tournaments
 from forecasting_tools import MetaculusClient, BinaryQuestion, MultipleChoiceQuestion, NumericQuestion
 alla = "--alla" in sys.argv
-done = load_done(); client = MetaculusClient(); out = []; fel = []
+done = load_done(); posts = done_posts(); client = MetaculusClient(); out = []; fel = []
 for t in tournaments():
     try:
         qs = client.get_all_open_questions_from_tournament(t)
@@ -12,7 +12,8 @@ for t in tournaments():
         fel.append(f"{t}: {type(e).__name__}"); continue
     for q in qs:
         key = str(q.id_of_question)
-        if key in done and not alla:
+        filed = (q.id_of_post, None) in posts or (q.id_of_post, q.id_of_question) in posts
+        if (key in done or filed) and not alla:
             continue
         d = {"turnering": str(t), "post_id": q.id_of_post, "question_id": q.id_of_question, "url": q.page_url,
              "typ": type(q).__name__, "fraga": q.question_text, "bakgrund": q.background_info,

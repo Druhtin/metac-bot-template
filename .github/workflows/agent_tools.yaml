@@ -1,0 +1,41 @@
+name: Agent tools
+
+# Lets the agent forecaster list open questions and fetch free supporting data (prediction markets,
+# computed baseline) from a session that has no Metaculus token of its own. No paid model calls.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "list, markets or baseline"
+        required: true
+        default: "list"
+        type: choice
+        options: [list, markets, baseline]
+      args:
+        description: "JSON list of arguments"
+        required: false
+        default: "[]"
+
+jobs:
+  tool:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.13.1"
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Run tool
+        run: uv run python claude/fjarr.py
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+          AGENT_CMD: ${{ inputs.cmd }}
+          AGENT_ARGS: ${{ inputs.args }}

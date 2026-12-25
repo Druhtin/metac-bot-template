@@ -16,6 +16,19 @@ def load_done() -> dict:
     except Exception:
         return {}
 
+def done_posts() -> set:
+    """(post_id, question_id eller None) för varje prognosfil i claude/prognoser. Filerna är bokföringen
+    när verktygen körs i GitHub Actions, där gjorda.json inte finns kvar mellan körningarna."""
+    import glob
+    out = set()
+    for f in glob.glob(os.path.join(HERE, "prognoser", "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+            out.add((int(d["post_id"]), d.get("question_id")))
+        except Exception:
+            pass
+    return out
+
 def save_done(d: dict) -> None:
     tmp = DONE + ".tmp"
     json.dump(d, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
