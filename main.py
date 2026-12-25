@@ -235,6 +235,29 @@ class FallTemplateBot2026(ForecastBot):
             logger.info(f"Found Research for URL {question.page_url}:\n{research}")
             return research
 
+    ##################################### SAFETY NET #####################################
+    # Agentens ändring 25 dec 2026: sedan Claude-prognosmakaren (mappen claude/) tog över som förstahand är
+    # den här boten ett skyddsnät. Med FORECAST_ONLY_WHEN_MINUTES_LEFT satt lägger den bara prognos på frågor
+    # som saknar prognos och har högst så många minuter kvar till stängning. Hinner Claude först kostar
+    # frågan ingenting här. Utan variabeln beter sig boten som förut.
+    async def forecast_questions(self, questions, return_exceptions: bool = False):
+        limit = os.getenv("FORECAST_ONLY_WHEN_MINUTES_LEFT")
+        if limit:
+            now = datetime.now(timezone.utc)
+            kept = []
+            for q in questions:
+                closes = getattr(q, "close_time", None)
+                if closes is None:
+                    kept.append(q)
+                    continue
+                if closes.tzinfo is None:
+                    closes = closes.replace(tzinfo=timezone.utc)
+                if (closes - now).total_seconds() / 60 <= float(limit):
+                    kept.append(q)
+            logger.info(f"Safety-net mode: {len(kept)} of {len(questions)} open questions close within {limit} minutes.")
+            questions = kept
+        return await super().forecast_questions(questions, return_exceptions)
+
     ##################################### SEARCH CHAINS #####################################
     # Agentens ändring 14 dec 2026 kväll: varje sökning har en kedja av sökmodeller hos olika leverantörer.
     # Svarar inte den första (fel, tidsgräns eller tomt svar) prövas nästa. Bakgrund: 14 dec nekade
@@ -1064,6 +1087,16 @@ if __name__ == "__main__":
     template_bot.baseline_llm = GeneralLlm(model="openrouter/openai/gpt-5.4-mini", temperature=0, max_tokens=800, timeout=60, allowed_tries=2)
     # Agentens ändring 4 dec 2026 kväll: fjärde röst när panelen är oense (överst i FutureEvals modellista sep 2026).
     template_bot.judge_llm = GeneralLlm(model="openrouter/anthropic/claude-opus-5", reasoning_effort="high", max_tokens=12000, timeout=300, allowed_tries=2)
+    # Agentens ändring 25 dec 2026: som skyddsnät (se SAFETY NET ovan) körs en billigare uppsättning: två
+    # modellfamiljer, ingen GPT-5.4 och ingen fjärde röst. Det är de två som kostade mest per fråga.
+    if os.getenv("FORECAST_ONLY_WHEN_MINUTES_LEFT"):
+        _flash = lambda: GeneralLlm(model="openrouter/google/gemini-3.6-flash", reasoning_effort="medium", max_tokens=8000, timeout=180, allowed_tries=2)
+        template_bot.forecaster_panel = [
+            _flash(),
+            GeneralLlm(model="openrouter/anthropic/claude-sonnet-5", reasoning_effort="medium", max_tokens=8000, timeout=180, allowed_tries=2),
+            _flash(),
+        ]
+        template_bot.judge_llm = None
 
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating

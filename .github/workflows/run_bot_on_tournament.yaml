@@ -47,6 +47,8 @@ jobs:
           ASKNEWS_CLIENT_ID: ${{ secrets.ASKNEWS_CLIENT_ID }}
           ASKNEWS_SECRET: ${{ secrets.ASKNEWS_SECRET }}
           ASKNEWS_API_KEY: ${{ secrets.ASKNEWS_API_KEY }}
+          # Safety-net mode: only forecast questions that still lack a forecast 75 minutes before closing.
+          FORECAST_ONLY_WHEN_MINUTES_LEFT: "75"
       # GitHub switches a scheduled workflow off after 60 days without repository activity.
       # Re-enabling it on every run resets that clock. A failure here never fails the job.
       - name: Keep the schedule alive
