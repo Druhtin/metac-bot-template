@@ -269,6 +269,35 @@ class FallTemplateBot2026(ForecastBot):
                 logger.warning(f"Parser {getattr(model, 'model', model)} failed: {str(e)[:200]}")
         raise last_error
 
+    async def _structure_binary(self, question: MetaculusQuestion, reasoning: str, parsing_instructions: str):
+        # Agentens ändring 25 dec 2026: mallens parser vägrar läsa ut en sannolikhet när resonemanget säger
+        # att frågan redan är avgjord. Då föll hela frågan, körning efter körning i tre timmar (47054 den
+        # 23 dec, sex misslyckade körningar). Nu läses sannolikheten ut ändå i ett andra försök, men hålls
+        # inom 5–95 procent, eftersom "redan avgjord" ibland är modellens eget misstag.
+        try:
+            parsed = await self._structure(
+                reasoning,
+                BinaryPrediction,
+                num_validation_samples=self._structure_output_validation_samples,
+                additional_instructions=parsing_instructions,
+            )
+            return parsed, 0.01, 0.99
+        except Exception as e:
+            logger.warning(f"Strict parsing failed for {question.page_url} ({str(e)[:120]}). Parsing again without the already-resolved rule, clamped to 5-95%.")
+        relaxed = clean_indents(
+            """
+            The text given to you is trying to give a probability forecast for a binary question.
+            Return the final probability the text states, even if the text says the question looks already decided.
+            """
+        )
+        parsed = await self._structure(
+            reasoning,
+            BinaryPrediction,
+            num_validation_samples=self._structure_output_validation_samples,
+            additional_instructions=relaxed,
+        )
+        return parsed, 0.05, 0.95
+
     baseline_llm = None
 
     async def _statistical_baseline(self, question: MetaculusQuestion) -> str | None:
@@ -363,13 +392,8 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        binary_prediction: BinaryPrediction = await self._structure(
-            reasoning,
-            BinaryPrediction,
-            num_validation_samples=self._structure_output_validation_samples,
-            additional_instructions=parsing_instructions,
-        )
-        decimal_pred = max(0.01, min(0.99, binary_prediction.prediction_in_decimal))
+        binary_prediction, low, high = await self._structure_binary(question, reasoning, parsing_instructions)
+        decimal_pred = max(low, min(high, binary_prediction.prediction_in_decimal))
         return ReasonedPrediction(prediction_value=decimal_pred, reasoning=f"[Tie-breaker: {self.judge_llm.model}]\n{reasoning}")
 
     _asknews_last_call = 0.0  # run_research körs en fråga i taget (_concurrency_limiter), så inget eget lås behövs
@@ -516,13 +540,8 @@ class FallTemplateBot2026(ForecastBot):
             {self._create_resolved_question_parsing_message()}
             """
         )
-        binary_prediction: BinaryPrediction = await self._structure(
-            reasoning,
-            BinaryPrediction,
-            num_validation_samples=self._structure_output_validation_samples,
-            additional_instructions=parsing_instructions,
-        )
-        decimal_pred = max(0.01, min(0.99, binary_prediction.prediction_in_decimal))
+        binary_prediction, low, high = await self._structure_binary(question, reasoning, parsing_instructions)
+        decimal_pred = max(low, min(high, binary_prediction.prediction_in_decimal))
 
         logger.info(
             f"Forecasted URL {question.page_url} with prediction: {decimal_pred}."
