@@ -1,0 +1,5 @@
+# Log – agent forecaster
+
+One line per run that had questions. Newest last.
+
+- 2026-12-25 19:10 UTC – pipeline moved to GitHub Actions (list, post, free evidence tools); practice question 47325 re-posted as end-to-end test.
