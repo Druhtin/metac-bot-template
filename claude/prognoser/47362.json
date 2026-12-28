@@ -1,0 +1,14 @@
+{
+ "post_id": 47362,
+ "percentiler": {
+  "5": 43,
+  "10": 47,
+  "20": 52,
+  "40": 59,
+  "60": 65,
+  "80": 74,
+  "90": 82,
+  "95": 89
+ },
+ "kommentar": "Method: last published total plus three more weekly increments (Weeks 50, 51 and 52), since the Week 50 report is not out until 29 December. The total stood at 25 after Week 49, with increments of +5 and +10 in the last two reports. Analogues for an early, intense season: 2022-23 went 30 at Week 49 to roughly 74 at Week 52 (+17, +14, +13) with activity already peaking; 2019-20 went 10 to 27 (+9, +3, +5); 2023-24 reached 27 at Week 52 from 14. This season at Week 49 had 15% positivity, 4.5% ILI and 20,340 weekly admissions, all still rising, so deaths occurring are still increasing, and reports lag deaths by a week or more. That argues for increments of about 10-16 per report, i.e. +30 to +48. What is different this time: the two reports fall on holiday weeks, when state health departments file fewer case reports and CDC has shifted its publication dates, which has in past seasons produced one thin increment followed by catch-up; and the season is H1N1-dominated, which historically hits children harder than H3N2 per infection. State announcements in December (several states reporting first or multiple child deaths) are consistent with continued additions. I centre at 62 with an 80% interval of 47-82 and leave about 3% above the 100 bound. Sources: CDC FluView Week 49 report, FluView Interactive pediatric mortality, press reports."
+}

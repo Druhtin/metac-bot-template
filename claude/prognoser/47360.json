@@ -1,0 +1,14 @@
+{
+ "post_id": 47360,
+ "percentiler": {
+  "5": -20,
+  "10": -15,
+  "20": -9.5,
+  "40": -2.5,
+  "60": 2.5,
+  "80": 9.5,
+  "90": 15,
+  "95": 20.5
+ },
+ "kommentar": "Method: this is a close-to-close move across an after-close earnings release, so I use the stock's own earnings-reaction history rather than a drift model. Applied Digital's first-session moves after results have been very large in both directions over the last two years (roughly -36% in April 2025, +31% in July 2025, +16% in October 2025, a high-single-digit gain in January 2026, about -6% in October 2026), with ordinary non-event sessions in late December 2026 already running at 6-8%. That gives a typical absolute move of about 10-13% and no reliable sign: the October 2026 quarter beat consensus more than twofold and the stock still fell, because the reaction is driven by financing and AI-capex sentiment and by lease or guidance news on the call. What is different this time: the stock is about 77% below its May 2026 high, the company has just placed $1.49B of 8.5% secured notes at a discount, and consensus revenue ($169M) looks low against base rent plus fit-out, so a headline beat is likely but is not what moves the price; a new lease announcement or a financing worry could push it either way. I found no options-implied move published yet and no prediction market. I centre at zero with fat tails: 80% interval -15% to +15%, about 5% chance each of moves beyond -20% and +20%. Sources: question background, company IR releases, Benzinga 24 Dec 2026."
+}
