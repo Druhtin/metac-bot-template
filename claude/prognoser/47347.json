@@ -1,0 +1,9 @@
+{
+ "post_id": 47347,
+ "alternativ": {
+  "Wolverhampton Wanderers win in 90 minutes": 0.34,
+  "Level after 90 minutes — tie goes to extra time": 0.27,
+  "Everton win in 90 minutes": 0.39
+ },
+ "kommentar": "Method: market price first, then a check against base rates and the specifics of the tie. Polymarket's three-way market for this exact match (Wolves v Everton, 8 January 2027, regular-time result) stood at Wolves 33%, draw 28%, Everton 38% when checked on 28 December; volume was not shown, so I treat it as a guide and stay within a couple of points of it rather than copying it. Kalshi had no market for the tie. Cross-check: a mid-table-to-lower Premier League side away at a top-two Championship side is close to a pick'em once home advantage is counted, and in evenly matched games the draw runs about 26-28%, above the 22.7% of all third-round ties level after 90 minutes in the four no-replay seasons (that average includes many mismatches). Specifics: Wolves are strong at home (7W-3D-1L in the league) but have several absentees and a promotion race that invites rotation; Everton are winless in six league games, poor away (1W-3D-5L, 7 goals in 9) and host Manchester City in a League Cup semi-final four days later, which also invites rotation, yet their squad depth is still Premier League level and they beat Wolves 1-0 in September. Trend-break check: I looked for anything new since the question was written (managerial change, fresh injuries, postponement risk) and found nothing; line-ups will not be known until an hour before kick-off, so the forecast stays near the market. Low-scoring profiles on both sides nudge the draw slightly up from the base rate. Final: Wolves 34%, level 27%, Everton 39%. Sources: Polymarket event efa-wol-eve-2027-01-08, the club and FA fixture pages cited in the question, league tables as given in the question."
+}

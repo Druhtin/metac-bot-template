@@ -1,0 +1,12 @@
+{
+ "post_id": 47346,
+ "alternativ": {
+  "Life imprisonment": 0.4,
+  "40 years or more, but less than life": 0.14,
+  "30 years to less than 40 years": 0.15,
+  "25 years to less than 30 years": 0.15,
+  "A prison term of less than 25 years, or a non-prison sentence": 0.01,
+  "No sentence pronounced on January 8, 2027 (for any reason)": 0.15
+ },
+ "kommentar": "Method: base rate from comparable sentencings in Florida's 14th Circuit, adjusted for this defendant, plus a separate allowance for the hearing slipping. The legal range is fixed: the jury's firearm-discharge finding triggers the 25-year minimum mandatory under 10-20-Life and the maximum is life, so anything under 25 years would require an error or a set-aside verdict (1%). Resolution source checked: the State Attorney's release of November 18, 2026 confirms sentencing on January 8 at 8:30 a.m. before Judge Shonna Young Gay and says nothing about a prior record or the state's recommendation; no later release mentions the case. Base rate: after jury trials for second-degree murder in this circuit, life is the most common result (Pittman and Ranglin before this same judge in September 2026, Simmons, Beazley), while Peoples got 30 years although the state asked for life; the 40- and 50-year terms in the circuit (Pinder, Lynch, Kirkland, Harris) came from pleas, which do not apply here. What is different this time: the life cases involved long records or multiple counts, whereas nothing public shows a record for Caulk, he is 28, and he was found incompetent in December 2025 before being restored, which gives the defence real mitigation and makes a term of years more plausible than in the average trial case. Against that, witnesses described a deliberate shooting of an unarmed man after clearing a misfire, and he denied responsibility at trial. I put life at 40% and spread 44% over the three term-of-years bands. Postponement: Florida sentencing dates are often continued for pre-sentence reports, new-trial motions or renewed competency issues, and a single fixed day is required here, so 15% for no sentence on January 8. Sources: sa14.fl.gov news releases (Caulk verdict and the comparable cases), Fla. Stat. 775.087 and 782.04."
+}
