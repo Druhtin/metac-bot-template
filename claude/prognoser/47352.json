@@ -1,0 +1,14 @@
+{
+ "post_id": 47352,
+ "percentiler": {
+  "5": 3.5,
+  "10": 3.58,
+  "20": 3.67,
+  "40": 3.78,
+  "60": 3.87,
+  "80": 3.99,
+  "90": 4.08,
+  "95": 4.17
+ },
+ "kommentar": "Method: last value plus trend plus sampling noise. The series reads 3.1 (2021), 3.3 (2022), 3.8 (2023), 3.7 (2024). The structural driver is cohort replacement: identification was 8.0% among those aged 16-24 and 6.4% among 25-34 against 1.2% at 65 and over, and the long-run slope since 2017 is about +0.2 points a year, though the last two years together added only about +0.2 from 2022 once the 2023 jump is averaged out. I take an underlying drift of about +0.1 for 2025, giving a centre of 3.8. Noise: with roughly 85,000 responses in 2024 and a smaller sample in 2025 (the survey's total dataset shrank to 184,000 people, per the ONS quality update cited in the question), the sampling standard error is about 0.07-0.08 points, and non-sampling effects (response mix, weighting changes) have produced year-to-year moves from -0.1 to +0.5, so I use a standard deviation of about 0.2 with a slight upward skew. Trend-break check: I searched for the 2025 release, a pre-announcement or a methodological change to the question or weighting and found only the 2024 bulletin and the methodology page; nothing suggests a discontinuity, but the shrinking sample argues for wider tails than the published confidence intervals. The flat 2024 reading is consistent with noise around a slowing trend rather than a reversal. Result: most likely 3.8 (about 23%), then 3.7 and 3.9 (about 18-19% each); 80% interval 3.6 to 4.1. Sources: ONS Sexual orientation, UK: 2024 bulletin and the series history given in the question."
+}

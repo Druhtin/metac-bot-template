@@ -1,0 +1,14 @@
+{
+ "post_id": 47348,
+ "percentiler": {
+  "5": -0.2,
+  "10": 0.0,
+  "20": 0.2,
+  "40": 0.4,
+  "60": 0.5,
+  "80": 0.7,
+  "90": 0.9,
+  "95": 1.1
+ },
+ "kommentar": "Method: start from the first print (+0.5% real m/m in press release No. 415 of 30 November, which I read on destatis.de) and add the distribution of past first revisions. The 2026 revisions listed in the question are small (0.0, +0.1, -0.1, 0.0, 0.0, +0.1, +0.2 pp; mean about +0.05, three of seven unchanged), while 2025 saw much larger upward ones (+0.5, +1.0, +1.0, -0.3). Trend-break check: two things are different this time. The reporting sample was replaced from September 2026 and applied back to January, which Destatis itself says keeps 2026 months open to revision, and the mid-December database update moved September's real rate from -1.8% to -1.5%. A higher September level, other things equal, lowers October's month-on-month rate by a similar amount, so I shift the centre slightly below the first print instead of above it and widen both tails beyond what the quiet 2026 record alone would give. I could not read the current database value for October (the guest interface refused the query) and the revision table page did not render its figures, so the size of that effect is a judgement, not an observation. Result: median about 0.45, roughly a one-in-five chance of an unchanged 0.5, 80% interval 0.0 to 0.9. Sources: Destatis press release 415/2026 and its methodological note; revision history as given in the question."
+}

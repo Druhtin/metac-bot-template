@@ -1,0 +1,14 @@
+{
+ "post_id": 47353,
+ "percentiler": {
+  "5": -50,
+  "10": -12,
+  "20": 12,
+  "40": 52,
+  "60": 92,
+  "80": 142,
+  "90": 178,
+  "95": 205
+ },
+ "kommentar": "Method: the real-money market is the anchor. Kalshi's December 2026 payrolls ladder (event volume about $33k, read 28 December) priced: above -50k 94%, above -25k 92%, above 0 88%, above 25k 70%, above 50k 60%, above 75k 53%, above 100k 36%, above 125k 28%, above 150k 17%, above 175k 15%, above 200k 5%. Interpolating gives a median near 80k and an 80% interval of roughly -10k to +180k, which I adopt with light smoothing where neighbouring rungs are inconsistent (150k and 175k). Cross-checks: the three-month average gain is about +47k and the 12-month average about +67k; November printed -6k with a combined -78k revision to the two prior months; published previews run from +25k to +125k (Citi about +115k, Continuum +125k); one statistical forecast gives 63k with an 80% range of -46k to +172k. The BLS's own 90% confidence interval on the monthly change is about plus or minus 130k, so the width of the market distribution is about right. Trend-break check: what is different this month is the very low claims numbers (181k initial claims in the survey week), which would normally point to a firmer print, but the reported cyberattacks on state benefit systems make that signal unreliable, and the weak November base and negative revisions argue for some rebound; I found nothing (strike, storm, shutdown) that would distort the December survey week. I therefore stay with the market rather than moving toward the bank previews. Sources: Kalshi KXPAYROLLS ladder; BLS November 2026 Employment Situation figures and forecasts as given in the question."
+}

@@ -1,0 +1,14 @@
+{
+ "post_id": 47350,
+ "percentiler": {
+  "5": -0.5,
+  "10": -0.2,
+  "20": 0.1,
+  "40": 0.5,
+  "60": 0.8,
+  "80": 1.2,
+  "90": 1.5,
+  "95": 1.8
+ },
+ "kommentar": "Method: real wage growth = nominal total cash earnings growth deflated by CPI excluding imputed rent, so I forecast the two parts. Deflator: November CPI excluding imputed rent is already published at about +2.9-3.0% (up from +2.8% in October as energy subsidies ended); this part is nearly known. Nominal: preliminary prints in recent months were +4.7, +3.8, +4.4 and +3.6%, with scheduled earnings near +3.7%. November is not a main bonus month, but special payments make it noisy: a year ago the preliminary print showed special earnings down 17% and nominal growth of only +0.5%, later revised to +1.7% (313,531 yen), still below the trend of the time, so the base is mildly favourable. I centre nominal growth at about +3.6% with a standard deviation near 0.6 points, which gives real growth of about (1.036/1.030)-1 = +0.6%, against +0.9% preliminary in October. Trend-break check: the break this time is on the price side (end of the electricity and gas subsidy), and it is already in the published deflator; I searched for a published forecast of the November wage figure and found none, only the year-earlier Dai-ichi Life note describing the November 2025 distortion (two fewer weekdays, bonus timing), which supports reading the base as soft. Preliminary figures tend to sit above the finals because part-timers are under-represented at first, and the question resolves on the preliminary figure, which adds a little upside. Result: median +0.6%, 80% interval -0.2 to +1.5, about one chance in eight of a negative print. Sources: MHLW October 2026 release figures and November CPI as given in the question; Dai-ichi Life Research note of 8 January 2026."
+}
