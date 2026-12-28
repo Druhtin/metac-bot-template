@@ -1,0 +1,16 @@
+{
+ "post_id": 47368,
+ "alternativ": {
+  "Region 1": 0.08,
+  "Region 2": 0.14,
+  "Region 3": 0.27,
+  "Region 4": 0.09,
+  "Region 5": 0.08,
+  "Region 6": 0.15,
+  "Region 7": 0.08,
+  "Region 8": 0.05,
+  "Region 9": 0.03,
+  "Region 10": 0.03
+ },
+ "kommentar": "Method: persistence of the regional lead in the NHSN admission rate, discounted for a two-to-three-week horizon. This forecast was made with about ten minutes left before the question closed, so it rests on the FluView figures quoted in the question and not on a fresh reading of the Week 50 report, which is due on 29 December and was not available. Region 3 topped the range in Week 47 (7.3) and Week 49 (7.4), Region 6 in Week 48 (8.0) and Region 2 in Week 44 (4.0); the spread between regions is narrow (4.0 to 7.4 in Week 49), so the lead flips on small differences and the resolving report covers Week 51 or 52, two or three weeks later. I give the recent leader about 27%, a little more than one in four, because the lead has changed in three of the last several weeks. Region 6 and Region 2 follow at 14-15% each as the other recent leaders; Region 2 and Region 1 also led at the turn of the 2025-26 season. Region 7 was the only region rising in Week 49 but from the lowest base, so it gets 8%. Region 4 gets 9% as the southeast often runs high around the holidays in H1N1 seasons. Regions 9 and 10 were at the bottom of the range and get 3% each. What is different this time: an early A(H1N1)pdm09 season that flattened in Week 49, with holiday reporting effects that can shuffle a narrow ranking. No prediction market prices this. Sources: CDC FluView Week 44-49 2026 figures as quoted in the question background."
+}
