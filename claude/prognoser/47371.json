@@ -1,0 +1,11 @@
+{
+ "post_id": 47371,
+ "alternativ": {
+  "VA272 has lifted off": 0.20,
+  "No lift-off, and the target launch date in force is on or before 15 January 2027": 0.29,
+  "No lift-off, and the target launch date in force is between 16 and 31 January 2027 (inclusive)": 0.16,
+  "No lift-off, and the target launch date in force is on or after 1 February 2027": 0.04,
+  "No lift-off, and no specific target launch date announced": 0.31
+ },
+ "kommentar": "Method: read the resolution source, then weighed Arianespace's own wording against how Ariane 6 campaigns have gone. Arianespace's news page shows no VA272 item after 22 December 2026; the latest says a technical event affecting the launcher's ground support means moved the flight to early January 2027, that the new date will be announced soon, and that the launcher and Metop-SGB1 are stable and safe. Six days later there is still no date, the equipment involved has not been named, and French press on 24 and 28 December reports no date and an operator that no longer projects one. Two readings compete. Arianespace chose the words early January on the day of the fault, which suggests it judged the repair short, and the satellite is already on the launcher, so a date in the first half of January is the single most likely announcement; once a date is set, a launch attempt needs only a few days of notice. Against that, this campaign has slipped four times in a week, the wet-season upper winds scrubbed two attempts, the repair runs over the holiday period, and an unnamed ground fault with no date after six days often takes longer than first said; third-party trackers show only a placeholder of 31 January. What is different this time: the fault is on the ground side, not the launcher, so there is no rollback or launcher requalification, but there is also no public information to bound the repair. I put lift-off by 8 January at 20%, a date in force on or before 15 January at 29%, a date of 16-31 January at 16%, February or later at 4%, and no specific date in force at 31% (either none announced yet or a set date withdrawn with a new one to be announced). No prediction market prices this. Sources: Arianespace news page and newsroom update of 22 December 2026, Refrance 24 December 2026, Clubic 28 December 2026, CNES VA272 page."
+}
