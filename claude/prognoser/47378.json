@@ -1,0 +1,14 @@
+{
+ "post_id": 47378,
+ "kommentar": "Method: decompose the chain's TVL by token from DefiLlama's Morpho Blue data and simulate the part that floats. DefiLlama's daily series reads $405.8m for Dec 28 (411.1m on Dec 26, 409.6m on Dec 27); the live page shows $403.7m. Morpho Blue on Stable is $403.7m, of which about $353m is 203,767 weETH posted as collateral, plus about $27m idle PYUSD, $20.5m stHUSD and $3m gUSDT. So roughly 87 % of the figure moves one-for-one with the ETH price, and the December rise came from weETH being added in lumps of 10-18k tokens (124k on Dec 8 to 204k on Dec 18), not from price. The weETH count has been exactly flat for ten days, so the explosive trend has paused; the trend-break question is whether deposits resume or the single position unwinds. ETH daily log-return sd over the last 30 days is about 4 % (I use 3.5 %), giving about 11 % over the ten days to the Jan 7 record; ETH-only percentiles are then about $344m (5th) to $473m (95th) around $404m. On top: roughly one-in-three chance of another collateral tranche (+$17-70m), about one-in-ten chance of a partial withdrawal, and a low liquidation risk since about $139m PYUSD is borrowed against $353m collateral (LTV near 40 %). That skews the upper percentiles up and fattens the lower tail. No drift assumed for ETH. Sources: api.llama.fi historicalChainTvl/Stable, api.llama.fi/protocol/morpho-blue token breakdown, defillama.com/chain/stable, CoinGecko ETH daily prices.",
+ "percentiler": {
+  "5": 325000000.0,
+  "10": 348000000.0,
+  "20": 368000000.0,
+  "40": 393000000.0,
+  "60": 414000000.0,
+  "80": 445000000.0,
+  "90": 475000000.0,
+  "95": 505000000.0
+ }
+}

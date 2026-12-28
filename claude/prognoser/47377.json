@@ -1,0 +1,11 @@
+{
+ "post_id": 47377,
+ "kommentar": "Method: random walk from the last published level with a width taken from the recent report-to-report changes, then a check for trend breaks. Last known futures-only Managed Money net in NYMEX WTI-PHYSICAL is +9,680 (positions of Dec 21: 150,200 long, 140,520 short), after -645, -7,675, -5,920, +11,962 and +11,914 in the preceding reports. The release calendar shows no report for Dec 23 positions, so the target report (positions of Jan 6) is about ten trading days and four reports past the last known figure, not two days. Recent changes per report ran from about 0 to 18,000 contracts (-17.9k in one week, +10.3k in three sessions), which gives a standard deviation of roughly 18-20k contracts over the horizon; holiday-thin trading argues for the lower end, the live Iran/Hormuz headline risk for the upper. Centre: about +8k. WTI is near $80-81 on Dec 28 versus $80.93 on Dec 24, down from the pre-Dec 23 level after the US ruled out immediate strikes and floated direct talks with Iran, which removes some of the short-covering impulse behind the Dec 16-21 rebound; tanker attacks continue and pull the other way, and new-year allocations often add some length. I found no scheduled event in the window that forces a direction. Normal distribution around +8k with sd about 19k, slightly fattened tails for a ceasefire/talks breakthrough (fresh shorts) or a physical supply hit (fast long build). Sources: question background (CFTC figures), CFTC release schedule via cot-reports.com, oilprice.com and newsquawk crude wraps for price and drivers.",
+ "alternativ": {
+  "Net short by more than 15,000 contracts (net below -15,000)": 0.11,
+  "Net short by 15,000 contracts or less (net from -15,000 to under 0)": 0.22,
+  "Zero or net long by under 15,000 contracts (net from 0 to under +15,000)": 0.31,
+  "Net long by 15,000 to under 30,000 contracts (net from +15,000 to under +30,000)": 0.23,
+  "Net long by 30,000 contracts or more (net at or above +30,000)": 0.13
+ }
+}
