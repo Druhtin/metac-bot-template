@@ -1,0 +1,14 @@
+{
+ "post_id": 47355,
+ "percentiler": {
+  "5": 11,
+  "10": 13.5,
+  "20": 16.5,
+  "40": 20,
+  "60": 23.5,
+  "80": 28,
+  "90": 31.5,
+  "95": 34.5
+ },
+ "kommentar": "Method: sum of two venue base rates with match-level dispersion. MCG: the three counts cited run 8.1-9.2 sixes a match; I use about 8.5 and add a little for the Stars' line-up (Allen, Maxwell) to about 9. Gabba: 12.1-13.1 over five seasons, 16.8 last season; I use about 13.5, weighting the long sample over one hot season that included the 36-six record game. Expected total about 22.5. Dispersion: sixes in a T20 are over-dispersed relative to Poisson (standard deviation about 4.5-5 a match at these means), giving about 6.8 for the pair, with a right skew from the Gabba's occasional 25+ games and a small left tail from rain (a shortened or abandoned match counts as scored or zero, and January evenings in Brisbane carry storm risk). Trend-break check: I looked for anything changing six-hitting this season (rule changes, pitch or boundary changes, squad news) and found only what the question lists - Stoinis out for the Stars, Smith away from the Sixers - which shade the MCG match slightly down but leave the estimate inside the noise; forecasts for match-day weather are not yet available ten days out. Result: median about 22, 80% interval 13.5 to 31.5. Sources: venue statistics cited in the question (cbtfmytube, statz.ai, Find The Edge) and cricket.com.au season pages."
+}

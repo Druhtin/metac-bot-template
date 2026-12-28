@@ -1,0 +1,14 @@
+{
+ "post_id": 47358,
+ "percentiler": {
+  "5": 135,
+  "10": 150,
+  "20": 172,
+  "40": 203,
+  "60": 232,
+  "80": 275,
+  "90": 310,
+  "95": 340
+ },
+ "kommentar": "Method: build the segment from its three lines, with nearly all uncertainty in fit-out. Base rent: about $0.44M per MW per quarter; with 175 MW billing in September and 250 MW from 1 October plus 25 MW at Polaris Forge 2 from late November, the quarter averages about 225 MW, so about $100M (range 92-106 depending on ramp and lease-incentive accounting). Recoveries: $13.3M last quarter on less capacity, so about $17M. Fit-out: $73M, about $27M, $152M and $184M in the last four quarters; it tracks construction for tenants, not rent. Two views exist: one published preview has it at $80M (total $198.6M), while the sell-side total revenue consensus of $162M implies almost none, which looks stale given that base rent and recoveries alone approach $117M before the other segments. What is different this time: construction did not stop - the last 75 MW at Polaris Forge 1 was handed over on 1 October, Polaris Forge 2 is in active build with the first 25 MW delivered in November, and a new 150 MW lease was signed - so fit-out billing for the next buildings plausibly continues at a high level, and the last two quarters each beat the prior one. I centre fit-out near $95M with a wide spread (30 to 200), giving a median total near $215M and an 80% interval of 150 to 310. Searches for a fresher preview or company guidance on fit-out returned nothing beyond the Q1 release. Sources: Applied Digital fiscal Q4 2026 and Q1 2027 releases, the Equibles preview and capacity announcements cited in the question."
+}

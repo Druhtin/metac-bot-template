@@ -1,0 +1,14 @@
+{
+ "post_id": 47359,
+ "percentiler": {
+  "5": 28,
+  "10": 31,
+  "20": 35.5,
+  "40": 42,
+  "60": 48.5,
+  "80": 58,
+  "90": 68,
+  "95": 80
+ },
+ "kommentar": "Method: seasonal ratio applied to November, checked against December announcements. December has printed 43.7k, 34.8k, 38.8k and 35.6k in the last four years (mean 38.2k) and fell 24-50% from November each time; applied to November 2026's 75.3k that gives 38k-57k. The 2026 months outside the January and April-May peaks have run 33k-61k, median about 45k. Momentum check (what is different this time): November was the busiest November since 2022 with 28% of cuts attributed to AI, and December has named announcements (Boeing, Foster Farms, iQor, Spotify, Allstate, Qualcomm); a public layoff tracker counted about 45k cuts at 163 companies through 27 December, but that count is global (it includes Santander, BASF, Metair) and Challenger counts US-based employers with its own, usually broader, sourcing of WARN notices, so it supports a figure in the 40s rather than a repeat of November. No single very large US announcement (10k+) surfaced in my search, which is what would be needed for a print above 70k. I centre at about 45k, above the December average because of the higher late-2026 run rate, with a right tail for an unreported large programme: 80% interval 31k to 68k. Sources: Challenger November 2026 report as covered by Bloomberg; layoffhedge December 2026 tracker; monthly history in the question."
+}

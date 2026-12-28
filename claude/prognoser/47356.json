@@ -1,0 +1,14 @@
+{
+ "post_id": 47356,
+ "percentiler": {
+  "5": -9.3,
+  "10": -8.6,
+  "20": -7.7,
+  "40": -6.7,
+  "60": -5.9,
+  "80": -4.8,
+  "90": -3.9,
+  "95": -3.1
+ },
+ "kommentar": "Method: base-effect arithmetic on the seasonally adjusted real index, then noise. The index stood at 95.6 in October 2026 (2025 = 100) against 102.1 in November 2025. If November 2026 simply held October's level, the year-on-year change would be about 95.6/102.1 - 1 = -6.4%. The same follows from the year-on-year path: October 2025 was -3.0% and November 2025 +2.9%, a one-month spike that reversed in December 2025 (-2.6%), so November 2026 faces a base about 5-6 points harder than October's; taking the 2026 run rate of roughly -1.4% to -3% and subtracting that step gives -6.5% to -8%. October's +1.9% month-on-month jump followed a -6.8% September and may partly reverse, which is why I centre slightly below the flat-level figure, at about -6.3%. Single-month sampling noise in this survey is large (month-on-month moves of 2 points are routine), so the 80% interval runs from -8.6 to -3.9. Trend-break check: the end of electricity and gas relief in November raises nominal utility spending but is removed by the deflator (CPI excluding imputed rent +2.9%), so it does not lift the real figure; a research note I read places the renewed subsidies on December-February usage, outside the month. I found no published consensus for the November release. Sources: Statistics Bureau figures as given in the question; Daiwa Institute of Research monthly outlook, 8 December 2026."
+}
