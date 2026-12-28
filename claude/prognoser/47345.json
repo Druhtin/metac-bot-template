@@ -1,0 +1,14 @@
+{
+ "post_id": 47345,
+ "percentiler": {
+  "5": 168,
+  "10": 172,
+  "20": 177,
+  "40": 183,
+  "60": 188,
+  "80": 195,
+  "90": 202,
+  "95": 208
+ },
+ "kommentar": "Method: persistence of the current level plus the extra noise of a holiday week. Seasonally adjusted initial claims have been 202k, 191k, 181k, 195k, 181k and 181k over the six weeks to December 19 (DOL), with the four-week average at 184.5k, the lowest since 1969; consensus for the latest week was 190k and the print came in below it. The centre of the forecast is therefore about 185k, slightly above the last two readings because forecasters and the series itself tend to revert a little after very low prints. Seasonal pattern for this exact week: the reference week contains New Year's Day, when unadjusted filings swing sharply and the seasonal factors fit poorly; a year earlier the weeks around the turn of the year moved by about 10k from one to the next (roughly 199k then 208k). So I use a standard deviation near 11k rather than the 6-7k of an ordinary week, with a somewhat fatter upper tail since early January is when post-holiday layoffs are filed. Trend-break check: I searched for anything that would shift layoffs or filing in that week (storms, strikes, a federal shutdown, a methodology change) and found nothing; the low-hire, low-fire picture (payrolls -6k in November, unemployment 4.0%) points to continued low claims. The release for the week ending December 26, due December 31, is not yet known and adds uncertainty. Median 185k, 90% interval 168-208k. Sources: DOL weekly claims release of December 23, 2026, Reuters/Yahoo Finance and Advisor Perspectives coverage."
+}

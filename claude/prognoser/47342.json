@@ -1,0 +1,14 @@
+{
+ "post_id": 47342,
+ "percentiler": {
+  "5": 4.19,
+  "10": 4.21,
+  "20": 4.235,
+  "40": 4.258,
+  "60": 4.275,
+  "80": 4.3,
+  "90": 4.32,
+  "95": 4.34
+ },
+ "kommentar": "Method: start from the latest 4-week auction and add the mechanical effect of the bill's maturity window moving across the January 26-27 FOMC meeting. The December 24 auction cleared at a 4.165% high rate (investment rate 4.237%) for a bill maturing January 26, i.e. with no post-meeting days. The January 7 bill runs January 12 to February 9, so roughly 12 of its 28 days fall after the decision. With about 85% priced for a 25bp hike, that adds about 0.85 x 25bp x 12/28 = 9bp, giving roughly 4.25-4.26%. Cross-checks: (1) before the December 9 hike the same roll-in lifted high rates from 3.890% (Nov 5) to 4.050% (Nov 19), +16bp for an equivalent position, partly because hike odds were rising at the time, so I lean slightly above the pure arithmetic; (2) the Treasury 1-month par yield was 4.35% bond-equivalent on December 24, and a bootstrap of its last 250 daily moves gives a 5-95% range of only about +/-9bp by January 7. Trend-break check: I looked for anything that would change the policy path before the auction; core PCE at 3.4% and the tightening bias point the same way, and the December jobs report comes on January 8, after the auction. Risks: year-end and early-January cash demand for bills (pulls the rate down), and a shift in hike odds from ISM/JOLTS data in the first week of January. Median about 4.265%, 90% interval 4.19-4.34%. Sources: TreasuryDirect auction results, Treasury daily par yield curve, Newsquawk auction headlines, the question background for market-implied hike odds."
+}

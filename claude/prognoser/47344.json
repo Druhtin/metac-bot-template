@@ -1,0 +1,14 @@
+{
+ "post_id": 47344,
+ "percentiler": {
+  "5": 12.7,
+  "10": 12.9,
+  "20": 13.1,
+  "40": 13.3,
+  "60": 13.5,
+  "80": 13.8,
+  "90": 14.0,
+  "95": 14.2
+ },
+ "kommentar": "Method: base-effect arithmetic plus a weighted build-up from national November releases. October 2026 was +13.1% y/y (Eurostat, 3 December; consensus had been 12.6%), and November 2025 was +0.5% m/m, so the annual rate changes by roughly the November 2026 monthly change minus 0.5. National data: Germany +0.4% m/m, annual rate up from 8.1% to 8.5% (Destatis; consensus 8.1%); France home market +2.6% m/m and +7.8% y/y; Italy total +0.3% m/m with the annual rate easing to 15.2% (domestic 19.4%; refined petroleum -11.4% m/m but electricity and gas +4.2%); Spain +19.6% y/y. Weighting these roughly by their share of euro area industry (DE 28%, FR 16%, IT 17%, ES 10%) and assuming about +0.5-0.7% for the rest gives a euro area monthly change near +0.8%, i.e. an annual rate of about 13.4-13.5%. Trend-break check: the question is whether the energy-driven climb (4.6% in June to 13.1% in October, energy +4.6% m/m in October) continued in November. Crude oil fell sharply in the month, which is visible in the German and Italian refined-product figures and argues for a much smaller monthly rise than October's 1.7%; gas and electricity stayed high and France jumped, which keeps the rate from falling. The last two releases both beat consensus, and October can be revised, so the upper tail is kept open. Median 13.4%, 90% interval 12.7-14.2%. Sources: Eurostat euro indicators release 3 December 2026, Destatis, Insee, Istat, INE, Trading Economics."
+}
