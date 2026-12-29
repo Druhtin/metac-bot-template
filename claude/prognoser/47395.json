@@ -1,0 +1,12 @@
+{
+ "post_id": 47395,
+ "alternativ": {
+  "Level 1 — Low": 0.01,
+  "Level 2 — Moderate": 0.31,
+  "Level 3 — Considerable": 0.6,
+  "Level 4 — High": 0.06,
+  "Level 5 — Very High": 0.005,
+  "No danger rating published for the region for 8 January 2027": 0.015
+ },
+ "kommentar": "Method: current rating, the region's base rates and the weather expected before 8 January. PeakVisor's South Tyrol report of 29 December (which relays the Euregio bulletin) shows the Upper Ahr Valley at Level 3, as are 20 of 29 South Tyrol areas; the sequence was 4 on 26 December and 3 since 27 December. Base rates from the question: Level 2 on 43-66 % of winter days, Level 3 on 28-36 %, Level 4 rare and Level 5 never. Persistence matters more than the base rate here: last winter had a 32-day run at Level 3, and the present pack combines an exceptional load (records in the inner Ahrntal) with a persistent weak layer at altitude, which decays slowly. Weather: the provincial mountain forecast for the eastern main ridge (issued 29 December) gives about 14 mm on 31 December, 5 mm on 2 January and 7 mm on 3 January with south-west then north wind and temperatures falling to -10 C at 2000 m, so repeated modest loads of cold snow with wind slabs rather than a quiet consolidation week; Snowplaza (28 December) expects a cold 4 January and a milder, possibly wet westerly spell around 6-7 January focused on the western Alps. Trend-break check: I looked for a second major storm or rain to high altitude before 8 January and found neither in the forecasts, so Level 4 needs a surprise (6 %); a drop to Level 2 needs four quiet days after 3 January, which is possible but works against the persistent weak layer and the fresh wind slabs (31 %). The official bulletin page was not surfaced by search and could not be read directly. Sources: peakvisor.com South Tyrol snow report, wetter.provinz.bz.it (Bergwetter oestlicher Alpenhauptkamm, Suedtirolwetter), snowplaza.de weather blog."
+}

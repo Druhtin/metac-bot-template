@@ -1,0 +1,14 @@
+{
+ "post_id": 47396,
+ "percentiler": {
+  "5": 97,
+  "10": 100,
+  "20": 104,
+  "40": 110,
+  "60": 116,
+  "80": 125,
+  "90": 133,
+  "95": 141
+ },
+ "kommentar": "Method: today's reading at the station plus settlement and new snow over ten days. The Province of Bolzano station page for Prettau Merbalm showed 108 cm on 29 December 2026 at 10:40 with air temperature +0.8 C. The series in the question gives 131.4 cm (26 December 07:00) and 120.1 cm (26 December 18:00), so the storm snow has lost about 23 cm in three days and the rate is now down to roughly 3 cm a day and slowing; with no new snow I expect about 98-102 cm on 8 January. New snow: the provincial mountain forecast for the eastern main ridge (29 December) gives 13.8 mm on 31 December (snow line 800-1000 m, so fairly dense snow at 2000 m), 0.4 mm on 1 January, 5 mm on 2 January and 6.8 mm on 3 January, roughly 25-30 cm of fresh snow in total; PeakVisor's model figure is 8 cm in 48 hours and 44 cm in two weeks to 11 January. That fresh snow will itself settle by a third to a half before the reading and adds weight that compacts the layers below, so the net gain is about 10-18 cm, giving a median near 113 cm. Trend-break check: I looked for rain to 2000 m, foehn melt or another large storm. Temperatures stay below freezing at 2000 m from 31 December (-7 to -10 C), so melt is negligible; a milder westerly spell is flagged for about 6-7 January with heavy precipitation mainly in the western Alps, which is the source of the upper tail (new snow shortly before the reading, not yet settled), while the lower tail is the case where the 31 December and 2-3 January fronts deliver little this far inside the main ridge. The time-series service itself was not surfaced by search, so the station page was used. Sources: weather.province.bz.it station 50360SF, wetter.provinz.bz.it Bergwetter, peakvisor.com South Tyrol snow report, snowplaza.de."
+}

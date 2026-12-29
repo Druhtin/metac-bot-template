@@ -1,0 +1,14 @@
+{
+ "post_id": 47398,
+ "percentiler": {
+  "5": 4.125,
+  "10": 4.135,
+  "20": 4.145,
+  "40": 4.155,
+  "60": 4.165,
+  "80": 4.18,
+  "90": 4.195,
+  "95": 4.21
+ },
+ "kommentar": "Method: latest fixings, the spread to the interest rate on reserve balances (IORB, 4.15 %) and the usual pattern after the year-end turn. Fixings since the hike: 4.15, 4.13, 4.14 on 10-14 December, 4.17-4.20 from the tax date of 15 December, 4.19 on 23 December and 4.22 on 24 December (sofrrate.com table of New York Fed data). So the unpressured level in this regime is IORB minus 1-2 bp and the pre-year-end pressure adds 3-7 bp. By 7 January the turn is four business days behind; in past years SOFR was back within a couple of basis points of IORB by then. Reasons it may stay firmer this time: reserves just under $3.0 trillion, the reverse repo facility empty ($0.85bn), the 99th percentile printing at 4.27 above the 4.25 standing repo rate, and three bill issues settling on 7 January itself. Reasons for easing: JPMorgan expects nearly $110bn of net bill redemptions in the coming weeks and continued money fund inflows, the Fed is buying bills, and the Treasury cash balance fell to $873bn on 23 December. Trend-break check: I looked for a policy change or facility change before 8 January and found none (next FOMC 26-27 January), and analysts quoted on 21 December (SMBC, Curvature) expect contained year-end stress, with the real risk placed later in the first quarter around the debt ceiling. Markets: a real-money market on quarter-end SOFR puts about 70 % on a 31 December fixing above 4.25, which confirms the turn spike but says nothing about 7 January; no market on the 7 January fixing was found, and the repository's baseline has no SOFR series. Forecast: median 4.16, most mass on 4.14-4.18, with a longer right tail to 4.21 for settlement-day pressure. Sources: sofrrate.com, Au79 Macro Research note of 28 December, finance.biggo.com report of 21 December, Kalshi quarter-end SOFR market."
+}
