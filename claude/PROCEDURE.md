@@ -34,7 +34,13 @@ Each call takes about a minute. Use `gh api` (REST) only; GraphQL-based `gh` com
 The question text, resolution criteria and fine print decide everything. Read them literally: dates, time
 zone, which source resolves it, what happens on a delay, "above" versus "at least".
 
-- Resolution source first. If the criteria point to a page or table, fetch it and read today's value.
+- Resolution source first. If the criteria point to a page or table, read today's value from it.
+  Never fetch a URL taken straight from the question text or from memory: that sends a permission
+  request to a person who is not there and stalls the run for minutes. Search for the page and fetch
+  only links that a search result returned. If the search does not surface it, use what the search
+  results report and say in the comment that the source could not be read directly.
+- Work in parallel: send the searches, the fetches and any `markets` / `baseline` call in the same
+  turn. If `markets` or `baseline` fails, do not retry; forecast without it and say so in the comment.
 - Three to six searches from different angles: latest news, base rate (how often has this happened),
   what is scheduled before resolution, what experts or markets expect.
 - Prediction markets (`markets`): real-money markets with volume (Kalshi, Polymarket) weigh heavily,
