@@ -1,0 +1,14 @@
+{
+ "post_id": 47389,
+ "percentiler": {
+  "5": 11700,
+  "10": 11820,
+  "20": 11960,
+  "40": 12130,
+  "60": 12270,
+  "80": 12460,
+  "90": 12620,
+  "95": 12780
+ },
+ "kommentar": "Method: start from the latest published week and apply the usual week-49-to-week-50 change, adjusted for the flu season. Figures from the question background: week 49 of 2026 was 11,938 deaths, 0.5 % above week 48 (11,879) and 2.5 % above expected; the same week a year earlier was 11,379. Registered deaths normally keep rising through December, typically by one to three percent a week at this point in the season, since both true mortality and the pace of registration increase before the holiday break. Week 50 (5-11 December) has no bank holiday, so there is no registration-office effect to drag the count down; that effect arrives in weeks 52 and 53. Trend-break check: I looked for a flu or cold-weather mortality signal. UKHSA reports influenza at high levels with laboratory positivity peaking at 26.2 % in week 49 and easing to 22.9 % in week 50; deaths lag infections by one to two weeks, so week-50 registrations should carry more flu deaths than week 49 (620 due to influenza or pneumonia), which points upward. UKHSA flagged no high-mortality signal for England through week 48. I could not retrieve the week-50 counts for earlier years from the ONS pages (the release pages carry no figures in text), so the seasonal step is from general knowledge of the series and the interval is wider for that reason. Result: median about 12,200 (+2.2 % on week 49), with a 5-95 range of 11,700 to 12,780, allowing for a flat or slightly lower count from registration noise and for a sharper flu-driven jump. Sources: ONS weekly deaths release of 16 December 2026 as quoted in the question, UKHSA weekly all-cause mortality surveillance pages."
+}

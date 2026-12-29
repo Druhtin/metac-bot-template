@@ -1,0 +1,10 @@
+{
+ "post_id": 47388,
+ "alternativ": {
+  "Final": 0.13,
+  "Last Call": 0.8,
+  "Review": 0.05,
+  "Any other status, or EIP-8560 no longer listed on eips.ethereum.org": 0.02
+ },
+ "kommentar": "Method: status quo plus the EIP-1 process. The EIP has been in Last Call since 23 December with a deadline of 6 January 2027; the Ethereum Foundation's post-quantum brief (pq.ethereum.org, records through 27 December) still lists it as Last Call and mentions no move to Final. Nothing changes the status automatically when the deadline passes: someone must open a status-only pull request and editors must approve it, and that leaves about three days (6 January to 12:00 UTC on 9 January) for it to be opened and merged. In practice core EIPs usually sit in Last Call well past the deadline and are moved to Final after the change is live on mainnet, often weeks or months later, and Glamsterdam's own meta EIP-7773 is still in Last Call. What is different here: this EIP activates by epoch on 7 January, before the fork, and the authors moved quickly in December (Draft to Last Call in about 28 hours, explicitly to get it listed in EIP-7773), and ACDC #195 meets on 7 January after activation, so a prompt Final PR is plausible; I give that 13 %. Client support looks complete enough for activation (Lighthouse 9.0.0, Lodestar 2.1.x, Teku 26.12.1, Nimbus 26.12.1 all ship the pause), which lowers the chance of a normative change that would send the EIP back to Review, but a late change to the activation epoch or scope would do exactly that, so Review gets 5 %. Withdrawal or removal is very unlikely at this point (2 %). I searched for an open 'Move to Final' pull request and found none. Sources: pq.ethereum.org/briefs/eip8560, question background on PR #13006 and #13022, EIP-1."
+}

@@ -1,0 +1,14 @@
+{
+ "post_id": 47387,
+ "percentiler": {
+  "5": 0,
+  "10": 0.5,
+  "20": 1.5,
+  "40": 15,
+  "60": 85,
+  "80": 230,
+  "90": 390,
+  "95": 550
+ },
+ "kommentar": "Method: base rate from the weekly Home Office series for weeks with little or no crossing weather, adjusted for the forecast for 28 December to 3 January. Figures from the question background: recent zero-arrival weeks gave preventions of 50 (29 November), 0 (22 November), 0 (25 October), 0 (18 October), but 438 in the week ending 7 December 2025; the same holiday week gave 0 a year ago (week ending 4 January 2026) and 140 two years ago. Active weeks this autumn gave 227 to 1,578. The Home Office daily page, as mirrored by a tracker, shows zero arrivals on every day from 21 to 27 December 2026, and none since 9 December. Trend-break check: I looked for what is different this week. Weather is the driver: forecasts for the southern North Sea coast show storms and rain through Friday 1 January, with a calmer Saturday, so at most the last two days of the week (2-3 January) offer a window for launches, and after almost four weeks without crossings there is pent-up demand that could produce several attempts and French stops on those days. I found no change in French policing or in the Home Office method, and no published prevention figure for the weeks ending 20 or 27 December. So I put roughly 35 % on a reported zero, a median near 40, and a long right tail up to several hundred for the case where the weekend opens up and the French stop a number of boats, as in the week ending 13 December (463 prevented). The upper tail is kept wide because preventions can be large even when no one arrives. Sources: gov.uk weekly summary figures as quoted in the question, preparedbritain.co.uk small boats tracker, weather outlook quoted on keuze.nl for the Dutch coast."
+}
