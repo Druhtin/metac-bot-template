@@ -2,7 +2,7 @@
 
 The bot account competes in Metaculus FutureEval. An agent session does the research and the forecast
 itself; `main.py` keeps running on a schedule as a low-cost safety net and only answers questions that
-still lack a forecast 75 minutes before they close. Questions are open for three hours and are scored on
+still lack a forecast 60 minutes before they close. Questions are open for three hours and are scored on
 the forecast standing at close, so the agent's forecast replaces the safety net's whenever both land.
 
 The session has no Metaculus token. Everything that needs one runs on GitHub Actions:

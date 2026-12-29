@@ -17,7 +17,11 @@ elif cmd == "baseline":
     call = ["underlag.py", "raknare"] + args[:3]
 else:
     sys.exit("Unknown AGENT_CMD.")
-r = subprocess.run([sys.executable, os.path.join(HERE, call[0])] + call[1:], capture_output=True, text=True, timeout=600)
+def run():
+    return subprocess.run([sys.executable, os.path.join(HERE, call[0])] + call[1:], capture_output=True, text=True, timeout=280)
+r = run()
+if r.returncode != 0 and cmd != "list":  # data sources time out now and then from the runners; one more try
+    import time; time.sleep(8); r = run()
 print("AGENT-OUT-START")
 print(r.stdout[-60000:])
 if r.returncode != 0:
