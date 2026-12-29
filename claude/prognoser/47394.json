@@ -1,0 +1,14 @@
+{
+ "post_id": 47394,
+ "percentiler": {
+  "5": 50.5,
+  "10": 51.8,
+  "20": 53.4,
+  "40": 55.3,
+  "60": 56.7,
+  "80": 58.6,
+  "90": 60.2,
+  "95": 61.5
+ },
+ "kommentar": "Method: last final reading as the anchor, the historical spread of preliminary-versus-previous-final changes, and a prediction market on the January figure. December final was 56.4 (preliminary 55.7, November 51.5). Month-to-month moves in 2026 ranged from -5.0 to +5.7 with a typical absolute change near 3 points, so a standard deviation of about 3 around the anchor is the base case. Market: a real-money bracket market on the January 2027 index (it settles on the final figure, not the preliminary, and is thin at roughly $12k) has 55.0-57.9 as the most likely bracket at about 30 %, 52.0-54.9 at 20 % and 58.0-60.9 at 16 %, which implies a centre near 56 and a slight lean to the downside; I weigh it lightly because of the volume and the different release. Trend-break check: what is different now? Supporting further gains: gasoline at $3.35 a gallon and still falling from a $4.56 peak, year-ahead inflation expectations at 3.5 %, the lowest since early 2026, and late-December interviews that lifted the December index even while the S&P 500 fell 5.7 % in the first half of the month. Pointing to a pull-back: the December gain in current conditions was attributed to holiday pricing on durables that consumers do not expect to last, the survey director called the improvement tentative, the rise was concentrated among Democrats after the midterms (+12.9) while Republicans fell (-6.4), the Conference Board index dropped 10.2 points in December, and post-election expectation jumps have tended to fade partly. I found no shutdown, new tariff shock or other one-off inside the survey window. Net: median 56.0, a touch under the December final, with a 10-90 range of 51.8-60.2. No consensus forecast for the preliminary January release had been published when this was written. Sources: University of Michigan December results as quoted in the question and by thestreet.com, investinglive.com and newsquawk.com; fortune.com on fuel prices (AAA); lines.com summary of the bracket market."
+}

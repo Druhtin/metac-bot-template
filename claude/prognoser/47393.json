@@ -1,0 +1,14 @@
+{
+ "post_id": 47393,
+ "percentiler": {
+  "5": 138,
+  "10": 142,
+  "20": 147,
+  "40": 155,
+  "60": 163,
+  "80": 176,
+  "90": 188,
+  "95": 200
+ },
+ "kommentar": "Method: today's reading at the station plus what settlement and new snow can do in ten days. The Province of Bolzano station page (the upstream source of the SnowSure series) showed 151 cm at Rein i.T. Tristenboden on 29 December 2026 at 08:40, air temperature -5.5 C. The pack has therefore settled from 182.1 cm (25 December) through 168.9 cm (26 December) to 151 cm, about 6 cm a day, a rate that slows as the storm snow compacts; with no new snow I would expect roughly 142-146 cm by 8 January. New snow: PeakVisor's South Tyrol report of 28 December (ECMWF-based, modelled for upper slopes) gives the Upper Ahr Valley 1 cm in the next 48 hours and 44 cm over two weeks to 11 January, down slightly from the 49 cm quoted in the question; OpenSnow's Europe post of 25 December expects a multi-day cold storm cycle from about 30-31 December that favours the northern and western Alps, with real uncertainty on the track. Tristenboden sits just south of the main Alpine ridge and takes spillover in northerly flow, which is how it gained 61 cm before Christmas. Trend-break check: I looked for a warm spell, rain to high altitude or foehn that could cut the pack and found none; the outlook is cold with low snow levels, so melt at 2,450 m is negligible and the question is settlement against new snow. Roughly 25-45 cm of fresh snow before 8 January, settling by a third to a half, adds 10-25 cm net on top of the settled base, giving a median near 158 cm. The low tail (around 140 cm) is the case where the storms stay north; the high tail (190-200 cm) is a repeat of the pre-Christmas event falling just before the reading, when fresh snow has not yet settled. SnowSure's page was not surfaced by search, so its series could not be read directly; the provincial station page was used instead. Sources: weather.province.bz.it station 54100SF, peakvisor.com South Tyrol snow report, opensnow.com Europe Daily Snow."
+}
