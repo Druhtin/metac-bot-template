@@ -11,7 +11,8 @@ The session has no Metaculus token. Everything that needs one runs on GitHub Act
     claude/remote.sh markets '["query one","query two"]'
     claude/remote.sh baseline '["<spec JSON>", "<lower>", "<upper>"]'
 
-Each call takes about a minute. Use `gh api` (REST) only; GraphQL-based `gh` commands do not work here.
+Each call takes about a minute. A tool that could not reach its source prints a line starting with
+`TOOL FAILED`; carry on without that piece of evidence. Use `gh api` (REST) only; GraphQL-based `gh` commands do not work here.
 
 ## Each run
 
