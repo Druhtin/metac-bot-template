@@ -1,0 +1,14 @@
+{
+ "post_id": 47384,
+ "percentiler": {
+  "5": 2.57,
+  "10": 2.64,
+  "20": 2.77,
+  "40": 3.04,
+  "60": 3.31,
+  "80": 3.83,
+  "90": 4.39,
+  "95": 5.1
+ },
+ "kommentar": "Method: status quo count plus the chance of further proceedings in the ten days left. The count is 3 (26 November, 1 December, 19 December 2026), all against Anglo American / Los Bronces, confirmed by MINSAL's 22 December release, the Reporte Mapocho page and Undersecretary Pizarro on 23 December, who said more are not ruled out (La Tercera, Redimin, duplos.cl). Searches on 29 December for a fourth sumario, and for any proceeding tied to the lettuce episode, found none: the 27 December coverage of the Maria Pinto field describes a preventive sale restriction, crop destruction verified by Agriculture and a pending counter-sample, with no sumario against growers or vendors. Base rate: three proceedings in about 33 days, but each followed a new discharge or a marked escalation rather than arriving on a clock. What is different now: the crisis is easing (intakes being reopened, the lettuce ban narrowed to one field), which lowers the rate, while the open counter-sample and continued monitoring, plus the holiday period slowing announcements, cut both ways. I put about 74% on the count staying at 3, 18% on 4, 5% on 5 and 3% on 6 or more; the upper tail covers a batch of proceedings against produce sellers or a re-count by the authority. The percentiles encode that discrete distribution (3 = 2.5 to 3.5, and so on)."
+}
