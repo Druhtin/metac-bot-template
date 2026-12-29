@@ -96,7 +96,34 @@ def _num(text) -> float | None:
         return None
 
 
+def _fetch_yahoo(symbol: str) -> list[tuple[date, float, float, float]]:
+    # Fallback for stocks and ETFs: api.nasdaq.com times out from some networks (GitHub runners, Dec 2026).
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol.upper()}"
+    r = requests.get(url, params={"range": "2y", "interval": "1d"}, headers=_UA, timeout=_TIMEOUT)
+    r.raise_for_status()
+    res = r.json()["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    out = []
+    for t, c, h, l in zip(res["timestamp"], q["close"], q["high"], q["low"]):
+        if c is None or c <= 0:
+            continue
+        out.append((datetime.fromtimestamp(t, timezone.utc).date(), float(c), float(h or c), float(l or c)))
+    return sorted(out)
+
+
 def _fetch_nasdaq(symbol: str, assetclass: str) -> list[tuple[date, float, float, float]]:
+    try:
+        return _fetch_nasdaq_direct(symbol, assetclass)
+    except Exception:
+        if assetclass not in ("stocks", "etf"):
+            raise
+        rows = _fetch_yahoo(symbol)
+        if not rows:
+            raise
+        return rows
+
+
+def _fetch_nasdaq_direct(symbol: str, assetclass: str) -> list[tuple[date, float, float, float]]:
     today = datetime.now(timezone.utc).date()
     url = f"https://api.nasdaq.com/api/quote/{symbol.upper()}/historical"
     params = {"assetclass": assetclass, "fromdate": (today - timedelta(days=560)).isoformat(), "todate": today.isoformat(), "limit": 600}
